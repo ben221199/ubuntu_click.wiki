@@ -8,12 +8,12 @@ _Note: When reading a Click package, don't rely on the file extension; this can 
 
 The Click package format has the following versions:
 
-| Version |
-| -- |
-| 0.1 |
-| 0.2 |
-| 0.3 |
-| 0.4 |
+| Version | Description |
+| -- | -- |
+| 0.1 | Initial version |
+| 0.2 | Adds `hooks` key to manifest |
+| 0.3 | Adds `_click-binary` entry to archive; adds `maintainer` key to manifest |
+| 0.4 | Add more keys to manifest |
 
 ## File entries
 
@@ -83,9 +83,23 @@ The manifest MUST be in your Click package. It contains JSON and could have the 
 | -- | -- | -- | -- | -- |
 | `name` | `com.example.app` | All | ✅ | The name of the application. Java package name convention is recommended. |
 | `version` | `1.2.3` | All | ✅ | The version of the application. |
-| `framework` | `ubuntu-sdk-13.10` | All | ✅ | The framework used by the application. |
+| `framework` | `ubuntu-sdk-13.10` | All | ✅ | The framework used by the application. Since 0.4, it is possible to add more frameworks, comma seperated. |
 | `title` | `My Example App` | All | ❌ | The title of the application. |
 | `description` | `This app can do everything.` | All | ❌ | The description of the application. |
+| `hooks` | | Since 0.2 | ❌ | |
+| `maintainer` | `Your FullName <email@domain.org>` | Since 0.3 | ❌ | The maintainer of the application. |
+| `installed-size` | `47` | Since 0.4 | ✅ | The installed size of the application. |
+| `icon` | | Since 0.4 | ❌ | The icon of the application. If it is not set, [Icon Theme Specification](http://freedesktop.org/wiki/Specifications/icon-theme-spec/) will be used to locate the icon. |
+| `architecture` | `all`, `armhf`, etc. | Since 0.4 | ❌ | The architecture of the application. This can be `all` if it supports all architectures. Or a specific architecture, like `armhf`. It can also be an array with multiple architectures. |
+
+Since 0.4, the spec added that keys starting with an underscore (`_`) will be used to define dynamic properties of installed applications. They MUST not appear in the manifest of the package file itself:
+
+| Name | Value | Version | Description |
+| -- | -- | -- | -- |
+| `_directory` | | Since 0.4 | The absolute path of the directory the app is installed in. |
+| `_removable` | `0` or `1` | Since 0.4 | Indicates if the app is removable or not. _Note: In the future, this could maybe changed to a real boolean._ |
+
+_Note: All keys starting with `x-` can be used for local extensions and will not be used by the Click package format._
 
 ## Data area
 
