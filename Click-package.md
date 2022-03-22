@@ -11,7 +11,7 @@ The Click package format has the following versions:
 | Version | Description |
 | -- | -- |
 | 0.1 | Initial version |
-| 0.2 | Adds `hooks` key to manifest |
+| 0.2 | Adds `hooks` key to manifest format documentation |
 | 0.3 | Adds `_click-binary` entry to archive; adds `maintainer` key to manifest |
 | 0.4 | Add more keys to manifest |
 
@@ -86,7 +86,7 @@ The manifest MUST be in your Click package. It contains JSON and could have the 
 | `framework` | `ubuntu-sdk-13.10` | All | ✅ | The framework used by the application. Since 0.4, it is possible to add more frameworks, comma seperated. |
 | `title` | `My Example App` | All | ❌ | The title of the application. |
 | `description` | `This app can do everything.` | All | ❌ | The description of the application. |
-| `hooks` | | Since 0.2 | ❌ | |
+| `hooks` | | All | ❌ | The hooks of the application. |
 | `maintainer` | `Your FullName <email@domain.org>` | Since 0.3 | ❌ | The maintainer of the application. |
 | `installed-size` | `47` | Since 0.4 | ✅ | The installed size of the application. |
 | `icon` | | Since 0.4 | ❌ | The icon of the application. If it is not set, [Icon Theme Specification](http://freedesktop.org/wiki/Specifications/icon-theme-spec/) will be used to locate the icon. |
@@ -100,6 +100,38 @@ Since 0.4, the spec added that keys starting with an underscore (`_`) will be us
 | `_removable` | `0` or `1` | Since 0.4 | Indicates if the app is removable or not. _Note: In the future, this could maybe changed to a real boolean._ |
 
 _Note: All keys starting with `x-` can be used for local extensions and will not be used by the Click package format._
+
+#### Hooks
+
+In the manifest, the hooks key was always supported, but in 0.1 it was just JSON object with keys and string values and this manifest key wasn't described in the file format documentation. Since 0.2, the the manifest key is decribed, but also has another structure. It is now a JSON object with keys and JSON Object values.
+
+##### 0.1
+
+```json
+{
+	"hooks":{
+		"unity-lens-help": "help/unity-scope-manpages.scope",
+		"dbus-service": "services/unity-scope-manpages.service"
+	}
+}
+```
+
+In this case, `unity-lens-help` and `dbus-service` are the hook names and `help/unity-scope-manpages.scope` and `services/unity-scope-manpages.service` are the relative paths to some file in the data area.
+
+##### 0.2 and later
+
+```json
+{
+	"hooks":{
+		"example-app": {
+			"apparmor": "apparmor/example-app.json",
+			"desktop": "example-app.desktop"
+		}
+	}
+}
+```
+
+In this case, `example-app` is the app name. Inside this JSON Object, it is similar as 0.1; `apparmor` and `desktop` are the hook names and `apparmor/example-app.json` and `example-app.desktop` are the relative paths to some file in the data area.
 
 ## Data area
 
