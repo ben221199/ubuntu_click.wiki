@@ -60,7 +60,8 @@ This files contains a MD5 checksum for every file in the data area:
 
 The format is:
  - Hexidecimal representation of the MD5
- - 2 spaces (`  `)
+ - A space (` `)
+ - A space (` `) for text mode OR an asterisk (`*`) for binary mode
  - Path to the file relative to the root of the data area
  - Line break (`\n`)
 
