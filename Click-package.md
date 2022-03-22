@@ -131,7 +131,7 @@ In this case, `unity-lens-help` and `dbus-service` are the hook names and `help/
 }
 ```
 
-In this case, `example-app` is the app name. Inside this JSON Object, it is similar as 0.1; `apparmor` and `desktop` are the hook names and `apparmor/example-app.json` and `example-app.desktop` are the relative paths to some file in the data area.
+In this case, `example-app` is the app name. Inside this JSON Object, it is similar as 0.1; `apparmor` and `desktop` are the hook names and `apparmor/example-app.json` and `example-app.desktop` are the relative paths to some file in the data area. Since 0.2, a package can have multiple applications, so it is possible to add more JSON objects (with each object it's own `apparmor` and `desktop` hook).
 
 ## Data area
 
