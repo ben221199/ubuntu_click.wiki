@@ -24,4 +24,4 @@ Ubuntu Touch has some frameworks.
 | `ubuntu-sdk-16.04.6` | `ubuntu-sdk-16.04.6-html`<br>`ubuntu-sdk-16.04.6-papi`<br>`ubuntu-sdk-16.04.6-qml` |
 | `ubuntu-sdk-16.04.7` | `ubuntu-sdk-16.04.7-html`<br>`ubuntu-sdk-16.04.7-papi`<br>`ubuntu-sdk-16.04.7-qml` |
 
-Note: Subframeworks are only informational. Having `-html` doesn't change the available resources for the app comparing to `-papi` and `-qml`.
+Note: Subframeworks are only informational. Having `-html` doesn't require other resources for the app comparing to `-papi` and `-qml`.
